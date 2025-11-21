@@ -1,5 +1,5 @@
 
-# 🚚 Sistema de Procesamiento de Datos de Movilidad (Streaming + OLTP + OLAP)
+# Sistema de Procesamiento de Datos de Movilidad (Streaming + OLTP + OLAP)
 
 Este proyecto implementa un **pipeline completo de streaming** para procesar datos de movilidad en tiempo real usando:
 
