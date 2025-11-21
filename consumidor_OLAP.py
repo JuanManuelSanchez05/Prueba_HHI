@@ -114,7 +114,7 @@ except KeyboardInterrupt:
     pass
 
 finally:
-    flush_to_duckdb(buffer)                   # escribir cualquier evento pendiente
-    consumer.close()                          # cerrar consumidor Kafka
+    flush_to_duckdb(buffer)                  
+    consumer.close()                          
     con.close()
 
