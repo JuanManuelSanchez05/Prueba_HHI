@@ -136,7 +136,7 @@ Conectándose a Redis para obtener **el último estado del vehículo**.
 ---
 
 ## **Consulta OLAP (históricos DuckDB + Parquet)**  
-Para consultas históricas ingresa una sentencia SQL válida.
+Para consultas históricas ingresa una sentencia SQL válida sin comillas.
 
 ### **Ejemplo 1: Distancia promedio por día**
 
@@ -157,7 +157,6 @@ WHERE zona_recogida = 234
   AND CAST(tiempo_recogida AS TIMESTAMP)::TIME >= TIME '09:00'
   AND CAST(tiempo_descarga AS TIMESTAMP)::TIME <  TIME '10:00';
 ```
-
 Cada consulta requiere **ejecutar nuevamente** `Consultas_Requerimientos.py` porque es interactivo.
 
 ---
