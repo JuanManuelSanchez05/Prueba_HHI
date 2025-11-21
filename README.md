@@ -3,13 +3,13 @@
 
 Este proyecto implementa un **pipeline completo de streaming** para procesar datos de movilidad en tiempo real usando:
 
-- **Kafka** (event streaming)
-- **Redis** (almacenamiento de estado operativo — OLTP)
-- **DuckDB + Parquet** (almacenamiento analítico — OLAP)
+- **Kafka** (Streaming)
+- **Redis** (almacenamiento de estado operacional — OLTP)
+- **DuckDB + Parquet** (almacenamiento histórico — OLAP)
 - **Python** para Productor, Consumidores y Consultas
 - **Docker + Docker Compose** para desplegar la arquitectura
 
-El objetivo es simular una arquitectura de **procesamiento en tiempo real** usada en empresas de movilidad y logística.
+El objetivo es simular una arquitectura de **procesamiento en tiempo real** usada en datos de viajes.
 
 
 ---
@@ -39,11 +39,11 @@ El objetivo es simular una arquitectura de **procesamiento en tiempo real** usad
 
 | Componente | Función |
 |-----------|---------|
-| **productor.py** | Lee un parquet y envía eventos a Kafka |
+| **productor.py** | Lee un parquet y envía eventos a Kafka simulando el streaming|
 | **consumidor_OLTP.py** | Consume eventos y actualiza estado operativo por vehículo en Redis |
-| **consumidor_OLAP.py** | Consume eventos en batch y construye snapshots Parquet + DuckDB |
+| **consumidor_OLAP.py** | Consume eventos en batch y construye snapshots Parquet y almacena en DuckDB |
 | **levanta_app.py** | Inicia automáticamente Productor y Consumidores en paralelo |
-| **Consultas_Requerimientos.py** | Permite consultar OLTP (estado final) u OLAP (históricos) |
+| **Consultas_Requerimientos.py** | Permite consultar OLTP (estado actual del vehículo) u OLAP (históricos) |
 | **docker-compose.yml** | Levanta Kafka, Zookeeper y Redis |
 | **Dockerfile** | Construye la imagen de la aplicación Python |
 
@@ -54,8 +54,7 @@ El objetivo es simular una arquitectura de **procesamiento en tiempo real** usad
 
 ### 1.1 Instalación requerida
 
-- Docker Desktop o Docker Engine
-- Docker Compose ≥ v3.8
+- Docker Desktop
 
 ### 1.2 Levantar Kafka + Redis + Zookeeper
 
@@ -88,13 +87,13 @@ Desde la carpeta `/app/`:
 ### 2.1 Construir imagen
 
 ```
-docker build -t mobility-app .
+docker build -t movilidad-app .
 ```
 
 ### 2.2 Ejecutar la aplicación
 
 ```
-docker run --network=host mobility-app
+docker run --network=host movilidad-app
 ```
 
 Esto ejecutará automáticamente:
@@ -184,9 +183,6 @@ app/
 
 - Redis almacena siempre el **último evento** de cada vehículo.
 - DuckDB genera snapshots en `/app/Parquet_Store`.
-- El pipeline es completamente portable gracias a Docker.
 - Las consultas OLAP no interfieren con OLTP porque corren en **procesos separados**.
 
 ---
-
-Si deseas un README con diseño más visual o incluir diagramas generados, puedo crearlos también.
